@@ -1342,6 +1342,8 @@ footer{
   color:rgba(255,255,255,.32);
   font-size:.84rem;
 }
+.footer-made-by a{color:inherit;transition:color .2s ease;}
+.footer-made-by a:hover{color:#fff;}
 
 .float-cta{
   position:fixed;
@@ -1422,7 +1424,8 @@ footer{
   .nav-links,.phone-pill{display:none;}
   .hamburger{display:block;}
   .hero-metrics,.field-grid-2,.services-grid,.values-grid,.process-grid,.areas-grid,.footer-grid{grid-template-columns:1fr;}
-  .service-card.featured,.showcase-card,.showcase-card.wide{grid-column:span 12;}
+  .service-card.featured{grid-column:1/-1;}
+  .showcase-card,.showcase-card.wide{grid-column:span 12;}
   .proof-inner{justify-content:flex-start;}
   .proof-divider{display:none;}
   .footer-cta-inner,.footer-bottom{flex-direction:column;align-items:flex-start;}
@@ -1585,6 +1588,9 @@ body::before{opacity:.03;}
   .section-head,.section-head.light{text-align:left;}
   .section-sub,.areas-copy{max-width:none;margin-left:0;margin-right:0;}
   .about-grid,.contact-grid{gap:24px;}
+  /* Restore full border-radius on stacked mobile cards */
+  .service-card:not(.featured){border-radius:24px;}
+  .process-card{border-radius:18px;}
 }
 @media (max-width:640px){
   .demo-ribbon{display:none;}
@@ -1592,6 +1598,8 @@ body::before{opacity:.03;}
   .metric{padding:14px 16px;}
   .lead-head,.lead-body,.contact-card-head,.contact-card-body{padding-left:18px;padding-right:18px;}
   .faq-q,.faq-a,.contact-row{padding-left:16px;padding-right:16px;}
+  .service-card.featured .service-title{font-size:2rem;}
+  .service-title{font-size:1.45rem;}
 }
 </style>
 </head>
@@ -2334,6 +2342,7 @@ body::before{opacity:.03;}
     <div class="footer-bottom">
       <span>&copy; 2026 T&amp;L Construction &amp; Renovation Group LLC - Demo Site</span>
       <span>Dayton's remodeling crew — no shortcuts, no excuses</span>
+      <span class="footer-made-by"><a href="https://contractorarsenal.com" target="_blank" rel="noreferrer">Made by Contractor Arsenal</a></span>
     </div>
   </div>
 </footer>
