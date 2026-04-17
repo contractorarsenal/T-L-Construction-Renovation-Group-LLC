@@ -94,7 +94,9 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link rel="preconnect" href="https://picsum.photos"/>
+<link rel="dns-prefetch" href="https://fastly.picsum.photos"/>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600;700;800&amp;family=Rajdhani:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
 
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
@@ -393,9 +395,10 @@ nav{
   display:flex;
   align-items:center;
   background:
-    radial-gradient(circle at 16% 18%,rgba(255,90,42,.18),transparent 28%),
+    radial-gradient(circle at 16% 18%,rgba(255,90,42,.22),transparent 28%),
     radial-gradient(circle at 80% 16%,rgba(255,255,255,.08),transparent 24%),
-    linear-gradient(130deg,#060606 0%,#101010 44%,#1a0f0b 100%);
+    linear-gradient(130deg,rgba(6,6,6,.92) 0%,rgba(16,16,16,.88) 44%,rgba(26,15,11,.94) 100%),
+    url('https://picsum.photos/seed/construction01/1920/1080') center/cover no-repeat;
 }
 #hero::before{
   content:"";
@@ -721,8 +724,11 @@ nav{
   border-radius:24px;
   overflow:hidden;
   background:
-    radial-gradient(circle at top right,rgba(255,90,42,.14),transparent 32%),
-    linear-gradient(180deg,#121212 0%,#1a1a1a 100%);
+    radial-gradient(circle at top right,rgba(255,90,42,.18),transparent 32%),
+    linear-gradient(180deg,rgba(10,10,10,.78) 0%,rgba(16,16,16,.88) 100%),
+    var(--img-bg,linear-gradient(180deg,#121212 0%,#1a1a1a 100%));
+  background-size:cover;
+  background-position:center;
   color:#fff;
   box-shadow:var(--shadow);
   border:1px solid rgba(255,255,255,.08);
@@ -838,7 +844,11 @@ nav{
   border-radius:26px;
   overflow:hidden;
   border:1px solid rgba(255,255,255,.08);
-  background:linear-gradient(180deg,#191919 0%,#101010 100%);
+  background:
+    linear-gradient(180deg,rgba(18,18,18,.6) 0%,rgba(10,10,10,.75) 100%),
+    var(--img-bg,linear-gradient(180deg,#191919 0%,#101010 100%));
+  background-size:cover;
+  background-position:center;
   box-shadow:var(--shadow);
   grid-column:span 4;
 }
@@ -1434,182 +1444,151 @@ footer{
   .float-btn{width:100%;}
 }
 
-body::before{opacity:.015;}
-
-.demo-ribbon{
-  background:#171717;
-  box-shadow:0 10px 24px rgba(0,0,0,.18);
+/* ============================================================
+   FONT SYSTEM
+   Anton    → display headings  (heavy condensed, construction-sign weight)
+   Rajdhani → labels / tags / nav / UI text
+   Inter    → body copy (default via --font-sans)
+   ============================================================ */
+.brand-mark span,
+.brand-name,
+.hero-title,
+.lead-head h3,
+.section-title,
+.service-title,
+.showcase-copy h3,
+.impact-mark,
+.contact-card-head h3,
+.footer-cta-copy h3,
+.process-step,
+.showcase-code{
+  font-family:'Anton',sans-serif;
+  letter-spacing:.05em;
+  text-transform:uppercase;
 }
-
-body,
 .btn,
 .announce-desktop,
 .announce-mobile .tick,
-.brand-mark span,
-.brand-name,
 .brand-sub,
 .nav-links a,
 .phone-pill,
-.drawer a,
 .hero-kicker span,
-.hero-title,
-.hero-title .thin,
 .lead-eyebrow,
-.lead-head h3,
 .metric strong,
 .field label,
 .success-msg,
 .proof-item span,
 .marquee-item span:last-child,
 .eyebrow,
-.section-title,
 .service-tag,
 .service-num,
-.service-title,
 .service-link,
 .filter-btn,
 .showcase-cat,
-.showcase-code,
-.showcase-copy h3,
-.impact-mark,
 .impact-stat strong,
 .pill,
 .value-card h3,
-.process-step,
 .process-card h3,
 .area-tag,
 .faq-q strong,
 .contact-row strong,
-.contact-card-head h3,
-.footer-cta-copy h3,
 .footer-title,
-.float-btn{
-  font-family:var(--font-sans);
-}
-
-.brand-mark span,
-.brand-name,
-.hero-title,
-.lead-head h3,
-.section-title,
-.service-title,
-.showcase-copy h3,
-.impact-mark,
-.contact-card-head h3,
-.footer-cta-copy h3{
-  font-weight:800;
-  letter-spacing:-.03em;
-  text-transform:none;
-}
-
-.announce-desktop,
-.announce-mobile .tick,
-.brand-sub,
-.nav-links a,
-.phone-pill,
-.hero-kicker span,
-.lead-eyebrow,
-.field label,
-.proof-item span,
-.marquee-item span:last-child,
-.eyebrow,
-.service-tag,
-.service-num,
-.service-link,
-.filter-btn,
-.showcase-cat,
-.pill,
-.process-card h3,
-.area-tag,
-.contact-row strong,
-.footer-title,
-.float-btn{
-  letter-spacing:.04em;
-}
-
-.nav-links a,
-.phone-pill,
-.brand-sub{
-  text-transform:none;
-}
-
+.float-btn,
 .drawer a{
-  font-size:1.8rem;
-  font-weight:800;
-  letter-spacing:-.02em;
+  font-family:'Rajdhani',sans-serif;
+  font-weight:700;
 }
 
+/* ============================================================
+   INDUSTRIAL CHARACTER
+   ============================================================ */
+body::before{opacity:.03;}
+
+.demo-ribbon{
+  background:#1a1a1a;
+  border-left:3px solid var(--accent);
+  box-shadow:0 8px 20px rgba(0,0,0,.35);
+}
+
+/* Darker, grittier section backgrounds */
+.section-dark{background:linear-gradient(180deg,#070707 0%,#101010 100%);}
+.section-panel{background:linear-gradient(180deg,#121212 0%,#1c1c1c 100%);}
+.section-cream{background:#eae1d5;}
+
+/* Orange left-rail accent on standard service cards */
+.service-card:not(.featured){
+  border-left:3px solid rgba(255,90,42,.4);
+  border-radius:0 24px 24px 0;
+}
+
+/* Industrial left-stripe on process steps */
+.process-card{
+  border-left:3px solid var(--accent);
+  border-top:1px solid rgba(255,255,255,.07);
+  border-right:1px solid rgba(255,255,255,.07);
+  border-bottom:1px solid rgba(255,255,255,.07);
+  border-radius:0 18px 18px 0;
+}
+
+/* Chamfered corner on the impact panel — blueprint feel */
+.impact-panel{border-radius:28px 28px 4px 28px;}
+
+/* Hard horizontal rule between major dark sections */
+.section-dark,.section-panel{
+  border-top:1px solid rgba(255,255,255,.05);
+  border-bottom:1px solid rgba(255,255,255,.05);
+}
+
+/* ============================================================
+   TYPOGRAPHY SIZING
+   ============================================================ */
 .hero-title{
-  font-size:clamp(3.3rem,8vw,6rem);
-  line-height:.96;
-  max-width:10ch;
+  font-size:clamp(4rem,10vw,8.5rem);
+  line-height:.85;
+  letter-spacing:.05em;
+  max-width:9ch;
 }
-
 .hero-title .thin{
-  font-size:.28em;
-  letter-spacing:.16em;
+  display:block;
+  font-family:'Rajdhani',sans-serif;
+  font-size:.18em;
+  letter-spacing:.38em;
   font-weight:700;
   text-transform:uppercase;
+  color:rgba(255,255,255,.44);
+  margin-bottom:12px;
 }
-
 .hero-title .fire{
-  text-shadow:none;
+  display:block;
+  color:var(--accent-3);
 }
-
 .lead-head h3,
-.contact-card-head h3{
-  font-size:1.8rem;
-  line-height:1.1;
-}
-
-.section-title{
-  font-size:clamp(2.35rem,5vw,4.4rem);
-  line-height:1.02;
-}
-
-.service-title,
-.showcase-copy h3{
-  font-size:1.6rem;
-  line-height:1.1;
-}
-
-.service-card.featured .service-title{
-  font-size:2.25rem;
-}
-
-.impact-mark{
-  font-size:clamp(3.5rem,8vw,5.5rem);
-  line-height:1;
-}
-
-.showcase-code{
-  font-size:2rem;
-  font-weight:800;
-}
-
-.metric strong,
-.impact-stat strong{
-  font-size:1rem;
-}
-
-.btn{
-  letter-spacing:.03em;
-}
+.contact-card-head h3{font-size:1.9rem;line-height:1.05;}
+.section-title{font-size:clamp(2.8rem,6vw,5.5rem);line-height:.9;}
+.service-title{font-size:1.75rem;line-height:1;}
+.service-card.featured .service-title{font-size:2.8rem;}
+.showcase-copy h3{font-size:1.85rem;line-height:1;}
+.showcase-code{font-size:2.4rem;letter-spacing:.08em;opacity:.34;}
+.impact-mark{font-size:clamp(4rem,9vw,7rem);line-height:.9;}
+.metric strong,.impact-stat strong{font-size:.95rem;letter-spacing:.1em;text-transform:uppercase;}
+.btn{letter-spacing:.16em;font-size:.86rem;}
+.drawer a{font-size:2.2rem;letter-spacing:.06em;text-transform:uppercase;}
+.value-card h3{font-size:1rem;letter-spacing:.12em;text-transform:uppercase;}
+.process-card h3{font-size:.95rem;letter-spacing:.14em;text-transform:uppercase;}
+.nav-links a,.phone-pill,.brand-sub{text-transform:none;}
 
 @media (max-width:1024px){
   .hero-grid{gap:28px;}
   .lead-card{max-width:680px;}
 }
-
 @media (max-width:820px){
   .section-head,.section-head.light{text-align:left;}
   .section-sub,.areas-copy{max-width:none;margin-left:0;margin-right:0;}
   .about-grid,.contact-grid{gap:24px;}
 }
-
 @media (max-width:640px){
   .demo-ribbon{display:none;}
-  .hero-title{font-size:clamp(2.7rem,13vw,3.5rem);}
+  .hero-title{font-size:clamp(3.4rem,14vw,5rem);}
   .metric{padding:14px 16px;}
   .lead-head,.lead-body,.contact-card-head,.contact-card-body{padding-left:18px;padding-right:18px;}
   .faq-q,.faq-a,.contact-row{padding-left:16px;padding-right:16px;}
@@ -1646,11 +1625,11 @@ body,
 </div>
 
 <div class="announce">
-  <p class="announce-desktop">T&amp;L Construction &amp; Renovation Group LLC &#9670; <span>Dayton remodeling and renovation</span> &#9670; Kitchens &middot; Baths &middot; Flooring &middot; Drywall &#9670; 937-765-8827</p>
+  <p class="announce-desktop">T&amp;L Construction &amp; Renovation Group LLC &#9670; <span>Dayton's remodeling crew</span> &#9670; Kitchens &middot; Baths &middot; Flooring &middot; Full Renovations &#9670; Licensed &amp; Insured &#9670; 937-765-8827</p>
   <div class="announce-mobile" id="tickerWrap">
     <span class="tick active">T&amp;L Construction &amp; Renovation Group LLC</span>
-    <span class="tick">Dayton-Area Renovation Demo</span>
-    <span class="tick">Kitchens, Baths, Floors, Finish Work</span>
+    <span class="tick">Dayton, Ohio</span>
+    <span class="tick">No shortcuts. No excuses.</span>
     <span class="tick">Call 937-765-8827</span>
   </div>
 </div>
@@ -1661,7 +1640,7 @@ body,
       <div class="brand-mark"><span>T&amp;L</span></div>
       <div class="brand-copy">
         <div class="brand-name">T&amp;L Construction &amp; Renovation Group LLC</div>
-        <div class="brand-sub">Remodeling &amp; Renovation Demo</div>
+        <div class="brand-sub">Remodeling &amp; Renovation · Dayton, OH</div>
       </div>
     </a>
 
@@ -1689,30 +1668,30 @@ body,
       <div>
         <div class="hero-kicker reveal">
           <div class="hero-kicker-line"></div>
-          <span>Dayton, Ohio remodeling &amp; renovation</span>
+          <span>Dayton, Ohio &middot; Licensed &amp; Insured</span>
         </div>
         <h1 class="hero-title reveal">
           <span class="thin">T&amp;L Construction</span>
           Remodeling
           <span class="fire">Done Right.</span>
         </h1>
-        <p class="hero-sub reveal">T&amp;L Construction &amp; Renovation Group LLC is positioned here as a clean, reliable remodeling company for kitchen upgrades, bathroom renovations, flooring, drywall, paint and full interior improvement work across the Dayton area.</p>
+        <p class="hero-sub reveal">We show up, we do the work, and we leave the space better than we found it. Kitchens, bathrooms, flooring, drywall, full renovations — T&amp;L handles the whole scope so you're not managing three different crews who never talk to each other.</p>
         <div class="hero-btns reveal">
-          <a href="#contact" class="btn btn-primary">Request an Estimate</a>
-          <a href="#showcase" class="btn btn-outline">View Services</a>
+          <a href="#contact" class="btn btn-primary">Get a Free Estimate</a>
+          <a href="#services" class="btn btn-outline">See Our Work</a>
         </div>
         <div class="hero-metrics reveal">
           <div class="metric">
-            <strong>Full Renovations</strong>
-            <span>Construction and renovation positioning for larger home improvement jobs.</span>
+            <strong>No Sub Runarounds</strong>
+            <span>Our crew does the work. Not a rotating cast of subs you've never met.</span>
           </div>
           <div class="metric">
-            <strong>Lead Ready</strong>
-            <span>Two estimate forms, clear contact points, service sections and FAQs.</span>
+            <strong>Straight Quotes</strong>
+            <span>We scope it, price it honest, and stick to the number.</span>
           </div>
           <div class="metric">
-            <strong>SEO Ready</strong>
-            <span>Localized metadata, schema markup, service structure and search-friendly copy.</span>
+            <strong>Dayton Built</strong>
+            <span>Local crew. Local accountability. Our name's on every job.</span>
           </div>
         </div>
       </div>
@@ -1721,7 +1700,7 @@ body,
         <div class="lead-head">
           <div class="lead-eyebrow">Estimate Request</div>
           <h3>Tell us about your project.</h3>
-          <p>A clean intake form for homeowners ready to start the conversation.</p>
+          <p>Fill this out and we'll call you back same day. No pitch, no pressure.</p>
         </div>
         <div class="lead-body">
           <form onsubmit="handleForm(event,this,'heroSuccess')">
@@ -1760,9 +1739,9 @@ body,
               <textarea placeholder="Tell us what space needs work, what outcome you want, and how soon you want to move."></textarea>
             </div>
             <button type="submit" class="btn btn-primary btn-full">Send Request -&gt;</button>
-            <div class="success-msg" id="heroSuccess">Request sent. We will follow up fast.</div>
+            <div class="success-msg" id="heroSuccess">Got it. We'll call you back same day.</div>
           </form>
-          <p class="form-note">Demo form only. Easy to connect to live email delivery later.</p>
+          <p class="form-note">No spam. Just a straight call back from T&amp;L.</p>
         </div>
       </div>
     </div>
@@ -1772,13 +1751,13 @@ body,
 <div class="proof-strip">
   <div class="container">
     <div class="proof-inner">
-      <div class="proof-item"><span class="proof-dot"></span><span>Whole-home renovation focus</span></div>
+      <div class="proof-item"><span class="proof-dot"></span><span>Full-scope renovations</span></div>
       <div class="proof-divider"></div>
-      <div class="proof-item"><span class="proof-dot"></span><span>Kitchen and bath focused</span></div>
+      <div class="proof-item"><span class="proof-dot"></span><span>Kitchen &amp; bath specialists</span></div>
       <div class="proof-divider"></div>
-      <div class="proof-item"><span class="proof-dot"></span><span>Flooring and finish work ready</span></div>
+      <div class="proof-item"><span class="proof-dot"></span><span>Flooring &amp; finish work</span></div>
       <div class="proof-divider"></div>
-      <div class="proof-item"><span class="proof-dot"></span><span>Built for search and lead capture</span></div>
+      <div class="proof-item"><span class="proof-dot"></span><span>Licensed &amp; insured</span></div>
     </div>
   </div>
 </div>
@@ -1791,7 +1770,7 @@ body,
     <div class="marquee-item"><span class="marquee-bullet">&#9670;</span><span>Flooring Installation</span></div>
     <div class="marquee-item"><span class="marquee-bullet">&#9670;</span><span>Drywall + Paint</span></div>
     <div class="marquee-item"><span class="marquee-bullet">&#9670;</span><span>Finish Carpentry</span></div>
-    <div class="marquee-item"><span class="marquee-bullet">&#9670;</span><span>Dayton-Area Positioning</span></div>
+    <div class="marquee-item"><span class="marquee-bullet">&#9670;</span><span>Licensed &amp; Insured</span></div>
     <div class="marquee-item"><span class="marquee-bullet">&#9670;</span><span>T&amp;L Construction</span></div>
     <div class="marquee-item"><span class="marquee-bullet">&#9670;</span><span>Full Renovations</span></div>
     <div class="marquee-item"><span class="marquee-bullet">&#9670;</span><span>Kitchen Remodeling</span></div>
@@ -1799,7 +1778,7 @@ body,
     <div class="marquee-item"><span class="marquee-bullet">&#9670;</span><span>Flooring Installation</span></div>
     <div class="marquee-item"><span class="marquee-bullet">&#9670;</span><span>Drywall + Paint</span></div>
     <div class="marquee-item"><span class="marquee-bullet">&#9670;</span><span>Finish Carpentry</span></div>
-    <div class="marquee-item"><span class="marquee-bullet">&#9670;</span><span>Dayton-Area Positioning</span></div>
+    <div class="marquee-item"><span class="marquee-bullet">&#9670;</span><span>Licensed &amp; Insured</span></div>
     <div class="marquee-item"><span class="marquee-bullet">&#9670;</span><span>T&amp;L Construction</span></div>
   </div>
 </div>
@@ -1808,68 +1787,68 @@ body,
   <div class="container">
     <div class="section-head reveal">
       <span class="eyebrow">Services</span>
-      <h2 class="section-title">Built for <span class="accent">real renovation work.</span></h2>
-      <p class="section-sub">The structure keeps T&amp;L focused on the services homeowners understand right away, from kitchens and baths to flooring, drywall and broader remodel scopes.</p>
+      <h2 class="section-title">Heavy lifting. <span class="accent">Clean finishes.</span></h2>
+      <p class="section-sub">From full gut renovations to the finish details that make everything look intentional — T&amp;L does the jobs that actually matter to homeowners in the Dayton area.</p>
     </div>
 
     <div class="services-grid">
-      <article class="service-card featured reveal">
+      <article class="service-card featured reveal" style="--img-bg:url('https://picsum.photos/seed/reno-full/1400/600')">
         <div class="service-top"><span class="service-tag">Flagship Positioning</span><span class="service-tag">Most Valuable Jobs</span></div>
         <div class="service-content">
           <div class="service-num">01</div>
           <h3 class="service-title">Full Renovation Projects</h3>
-          <p class="service-desc">Position T&amp;L around the work clients remember: full interior refreshes, layout updates, multi-room improvements, property transformations and high-visibility remodel scopes that justify premium perception.</p>
-          <a href="#contact" class="service-link">Book a scope review -&gt;</a>
+          <p class="service-desc">You want the whole thing done right. New kitchen, updated baths, fresh flooring, walls that don't look like they're from 2004. We scope it, price it honest, and execute it clean — one crew, one timeline, no finger-pointing.</p>
+          <a href="#contact" class="service-link">Book a scope review &rarr;</a>
         </div>
       </article>
 
-      <article class="service-card reveal">
+      <article class="service-card reveal" style="--img-bg:url('https://picsum.photos/seed/kitchen-reno/900/600')">
         <div class="service-top"><span class="service-tag">High Demand</span></div>
         <div class="service-content">
           <div class="service-num">02</div>
           <h3 class="service-title">Kitchen Remodeling</h3>
-          <p class="service-desc">Cabinet-ready, finish-driven kitchen work designed to sell quality fast.</p>
-          <a href="#contact" class="service-link">Start the kitchen quote -&gt;</a>
+          <p class="service-desc">Most kitchens in Dayton-area homes are overdue. We rip out what's not working, install what is, and leave you with a kitchen that earns its square footage.</p>
+          <a href="#contact" class="service-link">Start the kitchen quote &rarr;</a>
         </div>
       </article>
 
-      <article class="service-card reveal">
+      <article class="service-card reveal" style="--img-bg:url('https://picsum.photos/seed/bath-reno/900/600')">
         <div class="service-top"><span class="service-tag">Conversion Driver</span></div>
         <div class="service-content">
           <div class="service-num">03</div>
           <h3 class="service-title">Bathroom Renovations</h3>
-          <p class="service-desc">Upgrade bathrooms with clean finishes, practical layouts and stronger resale appeal.</p>
-          <a href="#contact" class="service-link">Book the bath walkthrough -&gt;</a>
+          <p class="service-desc">A bathroom renovation doesn't need three months and three contractors. We handle the tile, the fixtures, the vanity, the finish work — all of it, one crew, done right.</p>
+          <a href="#contact" class="service-link">Book the bath walkthrough &rarr;</a>
         </div>
       </article>
 
-      <article class="service-card reveal">
+      <article class="service-card reveal" style="--img-bg:url('https://picsum.photos/seed/flooring-trim/900/600')">
         <div class="service-top"><span class="service-tag">Finish Work</span></div>
         <div class="service-content">
           <div class="service-num">04</div>
           <h3 class="service-title">Flooring + Trim</h3>
-          <p class="service-desc">Install the surfaces and details that make the whole property feel complete.</p>
-          <a href="#contact" class="service-link">Get flooring pricing -&gt;</a>
+          <p class="service-desc">Wrong flooring makes a renovation feel cheap no matter what else you spent. We install it right the first time and trim it out like it belongs there.</p>
+          <a href="#contact" class="service-link">Get flooring pricing &rarr;</a>
         </div>
       </article>
 
-      <article class="service-card reveal">
+      <article class="service-card reveal" style="--img-bg:url('https://picsum.photos/seed/drywall-paint/900/600')">
         <div class="service-top"><span class="service-tag">Refresh Work</span></div>
         <div class="service-content">
           <div class="service-num">05</div>
           <h3 class="service-title">Drywall + Paint</h3>
-          <p class="service-desc">Repair, prep and finish walls cleanly so the space photographs better and sells faster.</p>
-          <a href="#contact" class="service-link">Request wall repair -&gt;</a>
+          <p class="service-desc">Cracks, patches, bad tape jobs from whoever was in here last — we fix the walls the right way so the paint actually looks good when it's done.</p>
+          <a href="#contact" class="service-link">Request wall repair &rarr;</a>
         </div>
       </article>
 
-      <article class="service-card reveal">
+      <article class="service-card reveal" style="--img-bg:url('https://picsum.photos/seed/exterior-upgrade/900/600')">
         <div class="service-top"><span class="service-tag">Flexible Scope</span></div>
         <div class="service-content">
           <div class="service-num">06</div>
           <h3 class="service-title">Interior / Exterior Upgrades</h3>
-          <p class="service-desc">A broad positioning lane for custom improvements, repairs, punch lists and curb-impact work.</p>
-          <a href="#contact" class="service-link">Talk through your project -&gt;</a>
+          <p class="service-desc">Curb appeal either adds value or costs you deals. Siding, paint, punch list items, things that matter before someone walks through the door — T&amp;L handles what people see first.</p>
+          <a href="#contact" class="service-link">Talk through your project &rarr;</a>
         </div>
       </article>
     </div>
@@ -1880,8 +1859,8 @@ body,
   <div class="container">
     <div class="section-head light reveal">
       <span class="eyebrow">Showcase</span>
-      <h2 class="section-title">Project types <span class="accent">at a glance.</span></h2>
-      <p class="section-sub">These tiles are placeholders for future job photography, but the structure is already set up to present the main categories clearly on both desktop and mobile.</p>
+      <h2 class="section-title">The work <span class="accent">we do best.</span></h2>
+      <p class="section-sub">From full gut renovations to single-room refreshes, this is what T&amp;L is built for across the Dayton area. Real photos drop in here when we go live.</p>
     </div>
 
     <div class="filter-bar reveal">
@@ -1894,7 +1873,7 @@ body,
     </div>
 
     <div class="showcase-grid">
-      <article class="showcase-card wide tall reveal" data-cat="wholehome" style="--tone-a:rgba(255,90,42,.22);--tone-b:rgba(255,255,255,.07);">
+      <article class="showcase-card wide tall reveal" data-cat="wholehome" style="--tone-a:rgba(255,90,42,.22);--tone-b:rgba(255,255,255,.07);--img-bg:url('https://picsum.photos/seed/whole-home/1200/720')">
         <div class="showcase-inner">
           <div class="showcase-top">
             <span class="showcase-cat">Whole Home</span>
@@ -1902,12 +1881,12 @@ body,
           </div>
           <div class="showcase-copy">
             <h3>Whole-Home Renovation</h3>
-            <p>Large-scale positioning for clients planning broader updates across multiple rooms or the full property.</p>
+            <p>You want the whole house updated. We scope it room by room, price it straight, and get it done without three crews stepping on each other.</p>
           </div>
         </div>
       </article>
 
-      <article class="showcase-card tall reveal" data-cat="kitchen" style="--tone-a:rgba(255,135,72,.24);--tone-b:rgba(255,255,255,.06);">
+      <article class="showcase-card tall reveal" data-cat="kitchen" style="--tone-a:rgba(255,135,72,.24);--tone-b:rgba(255,255,255,.06);--img-bg:url('https://picsum.photos/seed/kitchen-sc/600/720')">
         <div class="showcase-inner">
           <div class="showcase-top">
             <span class="showcase-cat">Kitchen</span>
@@ -1915,12 +1894,12 @@ body,
           </div>
           <div class="showcase-copy">
             <h3>Kitchen Remodeling</h3>
-            <p>Kitchen-focused positioning for homeowners planning cabinet, counter and layout improvements.</p>
+            <p>Cabinets, counters, layout changes, new fixtures — we run the full kitchen job so you're not managing three different subs and a timeline that keeps slipping.</p>
           </div>
         </div>
       </article>
 
-      <article class="showcase-card reveal" data-cat="bath" style="--tone-a:rgba(255,46,46,.18);--tone-b:rgba(255,255,255,.04);">
+      <article class="showcase-card reveal" data-cat="bath" style="--tone-a:rgba(255,46,46,.18);--tone-b:rgba(255,255,255,.04);--img-bg:url('https://picsum.photos/seed/bath-sc/600/500')">
         <div class="showcase-inner">
           <div class="showcase-top">
             <span class="showcase-cat">Bath</span>
@@ -1928,12 +1907,12 @@ body,
           </div>
           <div class="showcase-copy">
             <h3>Bathroom Upgrades</h3>
-            <p>Bathroom renovation messaging framed around clean finishes, function and long-term value.</p>
+            <p>Tile, vanity, fixtures, all the finish details — done clean and on schedule. Your bathroom should look like someone actually planned it.</p>
           </div>
         </div>
       </article>
 
-      <article class="showcase-card reveal" data-cat="finish" style="--tone-a:rgba(255,90,42,.16);--tone-b:rgba(255,255,255,.05);">
+      <article class="showcase-card reveal" data-cat="finish" style="--tone-a:rgba(255,90,42,.16);--tone-b:rgba(255,255,255,.05);--img-bg:url('https://picsum.photos/seed/floor-sc/600/500')">
         <div class="showcase-inner">
           <div class="showcase-top">
             <span class="showcase-cat">Finish Work</span>
@@ -1941,12 +1920,12 @@ body,
           </div>
           <div class="showcase-copy">
             <h3>Flooring And Trim</h3>
-            <p>Flooring, trim and final-detail work that helps the renovation feel complete.</p>
+            <p>Hardwood, LVP, tile, or carpet — installed level and trimmed out right. The floor sets the tone for every room it's in.</p>
           </div>
         </div>
       </article>
 
-      <article class="showcase-card reveal" data-cat="finish" style="--tone-a:rgba(255,135,72,.14);--tone-b:rgba(255,255,255,.08);">
+      <article class="showcase-card reveal" data-cat="finish" style="--tone-a:rgba(255,135,72,.14);--tone-b:rgba(255,255,255,.08);--img-bg:url('https://picsum.photos/seed/paint-sc/600/500')">
         <div class="showcase-inner">
           <div class="showcase-top">
             <span class="showcase-cat">Finish Work</span>
@@ -1954,12 +1933,12 @@ body,
           </div>
           <div class="showcase-copy">
             <h3>Drywall And Paint</h3>
-            <p>Patch, smooth and repaint the space so it feels cleaner, brighter and ready for the next phase.</p>
+            <p>Patch it, skim it, prime it, paint it. We don't skip steps and we don't leave texture mismatches the next homeowner has to deal with.</p>
           </div>
         </div>
       </article>
 
-      <article class="showcase-card wide reveal" data-cat="exterior" style="--tone-a:rgba(255,46,46,.2);--tone-b:rgba(255,255,255,.04);">
+      <article class="showcase-card wide reveal" data-cat="exterior" style="--tone-a:rgba(255,46,46,.2);--tone-b:rgba(255,255,255,.04);--img-bg:url('https://picsum.photos/seed/exterior-sc/1200/500')">
         <div class="showcase-inner">
           <div class="showcase-top">
             <span class="showcase-cat">Exterior</span>
@@ -1967,7 +1946,7 @@ body,
           </div>
           <div class="showcase-copy">
             <h3>Exterior Improvements</h3>
-            <p>Exterior repairs and upgrades positioned around maintenance, appearance and first impressions.</p>
+            <p>What people see before they walk through the door matters. Siding, paint, curb work — we handle what the outside of the house is telling people about the inside.</p>
           </div>
         </div>
       </article>
@@ -1980,31 +1959,31 @@ body,
     <div class="about-grid">
       <div class="impact-panel reveal">
         <div class="impact-mark">T&amp;<span>L</span></div>
-        <p class="impact-copy">A text-first brand mark keeps the demo strong even before a final logo exists. When the real logo is ready, it can slot in without redesigning the page.</p>
+        <p class="impact-copy">We don't subcontract the hard parts out to whoever's available that week. T&amp;L is built around a crew that knows the work and stands behind it.</p>
         <div class="impact-stats">
           <div class="impact-stat">
             <strong>937</strong>
-            <span>Phone number already featured everywhere it matters</span>
+            <span>Dayton-area crew — we work where we live</span>
           </div>
           <div class="impact-stat">
-            <strong>SEO</strong>
-            <span>Schema, geo markup, service headings and FAQ structure included</span>
+            <strong>Full Scope</strong>
+            <span>Kitchens to exterior — one crew, no sub runarounds</span>
           </div>
           <div class="impact-stat">
-            <strong>Ready</strong>
-            <span>Easy to replace placeholders with real jobs, reviews and city pages</span>
+            <strong>Straight</strong>
+            <span>Honest quotes, real timelines, no surprise invoices</span>
           </div>
         </div>
       </div>
 
       <div class="about-copy">
         <div class="section-head light" style="text-align:left;margin-bottom:0;">
-          <span class="eyebrow">About The Demo</span>
-          <h2 class="section-title">Clean structure. <span class="accent">Real contractor feel.</span></h2>
-          <p class="section-sub">This version is meant to feel more like a real business website than a concept piece, with grounded typography, clear sections and a service-first layout that is easy to expand later.</p>
+          <span class="eyebrow">Who We Are</span>
+          <h2 class="section-title">Local crew. <span class="accent">Real craft.</span></h2>
+          <p class="section-sub">T&amp;L Construction &amp; Renovation Group LLC does remodeling and renovation work the right way across the Dayton area. We've been in the trades long enough to know what shortcuts cost you.</p>
         </div>
-        <p class="reveal">The page leans into construction and renovation work that buyers instantly understand: kitchens, baths, flooring, drywall, paint, finish work and full-scale updates. That makes the company feel more specialized without boxing it into one narrow service.</p>
-        <p class="reveal">It is also intentionally set up for expansion. We can add real project photography, service-area landing pages, customer testimonials, estimate delivery, before-and-after galleries and a live domain without rebuilding the foundation.</p>
+        <p class="reveal">We built this company around the jobs homeowners actually care about — full renovations, kitchen and bath upgrades, flooring, drywall, and the finish work that makes everything look intentional. We do it all under one roof because we've seen what happens when five different subs show up with five different ideas about who's responsible for what.</p>
+        <p class="reveal">Our name goes on every job we touch. That means something in a city this size. We're not chasing volume — we're building a reputation, one project at a time, in neighborhoods we actually live in.</p>
         <div class="pill-row reveal">
           <span class="pill">Full Renovations</span>
           <span class="pill">Kitchen Remodels</span>
@@ -2021,9 +2000,9 @@ body,
 <section class="section section-light">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow">Why It Works</span>
-      <h2 class="section-title">Clear layout. <span class="accent">Better trust.</span></h2>
-      <p class="section-sub">The goal is a site that feels organized, credible and easy to contact without looking overdesigned.</p>
+      <span class="eyebrow">What Makes Us Different</span>
+      <h2 class="section-title">We don't cut corners. <span class="accent">Here's why.</span></h2>
+      <p class="section-sub">Any contractor can say they do good work. Here's what that actually means at T&amp;L.</p>
     </div>
 
     <div class="values-grid">
@@ -2031,32 +2010,32 @@ body,
         <div class="value-icon">
           <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l4-4 4 4v14"/><path d="M13 21V11l3-3 3 3v10"/></svg>
         </div>
-        <h3>Service Clarity</h3>
-        <p>The copy and layout keep the focus on remodeling work, not vague or low-value service positioning.</p>
+        <h3>No Sub Shuffle</h3>
+        <p>You hired T&amp;L. T&amp;L shows up. Not a crew of random subs who've never seen your house and won't answer for it when something goes wrong.</p>
       </article>
 
       <article class="value-card reveal">
         <div class="value-icon">
           <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
         </div>
-        <h3>Cleaner Lead Flow</h3>
-        <p>Forms, phone, email, floating CTA and section anchors keep people moving instead of bouncing.</p>
+        <h3>Straight Pricing</h3>
+        <p>We quote the job, explain the scope, and stick to the number. No surprise invoices three weeks in because we "didn't know about that."</p>
       </article>
 
       <article class="value-card reveal">
         <div class="value-icon">
           <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         </div>
-        <h3>SEO Foundation</h3>
-        <p>Localized metadata, schema markup, service terminology and FAQ content give the site a real search footprint.</p>
+        <h3>Dayton Accountability</h3>
+        <p>We live here. We work here. Our name is on every job we touch. That means something in a city this size — word travels fast and we know it.</p>
       </article>
 
       <article class="value-card reveal">
         <div class="value-icon">
           <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12A10 10 0 1 1 12 2"/><path d="m9 11 2 2 4-4"/></svg>
         </div>
-        <h3>Ready To Expand</h3>
-        <p>The structure can grow into a live business website with very little rework.</p>
+        <h3>Full Scope</h3>
+        <p>Kitchens, baths, flooring, drywall, exterior — we do it all under one roof so you don't have to manage three contractors on one project who never talk to each other.</p>
       </article>
     </div>
   </div>
@@ -2066,30 +2045,30 @@ body,
   <div class="container">
     <div class="section-head light reveal">
       <span class="eyebrow">Process</span>
-      <h2 class="section-title">Simple process. <span class="accent">Clear next step.</span></h2>
-      <p class="section-sub">A short process section makes the company feel organized and keeps the next step obvious.</p>
+      <h2 class="section-title">Four steps. <span class="accent">No confusion.</span></h2>
+      <p class="section-sub">We keep it tight so you know exactly what's happening and when — no chasing us for updates.</p>
     </div>
 
     <div class="process-grid">
       <article class="process-card reveal">
         <div class="process-step">01</div>
-        <h3>Reach Out</h3>
-        <p>Phone, email or form. Tell T&amp;L what space is in play and what kind of outcome you want.</p>
+        <h3>You Call or Text</h3>
+        <p>Tell us the room, the problem, and what you want the outcome to be. Five minutes on the phone saves everyone a lot of time.</p>
       </article>
       <article class="process-card reveal">
         <div class="process-step">02</div>
-        <h3>Walk The Scope</h3>
-        <p>Use the walkthrough to define priorities, finishes, timing and what the job really needs.</p>
+        <h3>We Walk the Job</h3>
+        <p>We come to you. Look at the space, talk through the scope, and tell you what it'll actually take — no overselling, no lowballing to get the signature.</p>
       </article>
       <article class="process-card reveal">
         <div class="process-step">03</div>
-        <h3>Lock The Plan</h3>
-        <p>Turn the conversation into a cleaner scope, stronger estimate and more confident next step.</p>
+        <h3>You Get a Real Quote</h3>
+        <p>Written scope, honest number, clear timeline. Not a vague estimate designed to get your deposit and inflate later.</p>
       </article>
       <article class="process-card reveal">
         <div class="process-step">04</div>
-        <h3>Build It Right</h3>
-        <p>Execute the renovation with cleaner communication, cleaner finishes and a stronger final impression.</p>
+        <h3>We Build It Right</h3>
+        <p>We show up when we say, do the work the right way, and clean up when we're done. That's the whole job.</p>
       </article>
     </div>
   </div>
@@ -2099,9 +2078,9 @@ body,
   <div class="container">
     <div class="section-head reveal">
       <span class="eyebrow">Service Area</span>
-      <h2 class="section-title">Southwest Ohio <span class="accent">search footprint.</span></h2>
+      <h2 class="section-title">We serve <span class="accent">the greater Dayton area.</span></h2>
     </div>
-    <p class="areas-copy reveal">This demo is currently localized around the Dayton market based on the `937` phone number. If you want a different city focus, we can swap the metadata, on-page copy and service-area tags in a few minutes.</p>
+    <p class="areas-copy reveal">If you're in southwest Ohio and need renovation work done right, T&amp;L is who you call. We work all across the 937 and surrounding communities.</p>
     <div class="areas-grid">
       <div class="area-tag reveal">Dayton</div>
       <div class="area-tag reveal">Kettering</div>
@@ -2119,49 +2098,49 @@ body,
   <div class="container">
     <div class="section-head reveal">
       <span class="eyebrow">FAQ</span>
-      <h2 class="section-title">Questions that <span class="accent">close friction.</span></h2>
-      <p class="section-sub">These FAQs are written to support both trust and search visibility while keeping the sales flow moving.</p>
+      <h2 class="section-title">Real questions. <span class="accent">Straight answers.</span></h2>
+      <p class="section-sub">Here's what homeowners usually want to know before they pick up the phone.</p>
     </div>
 
     <div class="faq-wrap">
       <article class="faq-item reveal">
         <div class="faq-q" onclick="toggleFAQ(this)">
-          <strong>What kind of jobs can T&amp;L take on?</strong>
+          <strong>Do you pull permits?</strong>
           <span class="faq-icon">+</span>
         </div>
-        <div class="faq-a">This demo positions T&amp;L around remodeling and renovation work including kitchens, bathrooms, flooring, drywall, paint, trim, finish work and broader property upgrades.</div>
+        <div class="faq-a">Yes. For any job that requires one, we pull the proper permits. You're protected, the work is on record, and you won't run into problems when you go to sell or refinance.</div>
       </article>
 
       <article class="faq-item reveal">
         <div class="faq-q" onclick="toggleFAQ(this)">
-          <strong>Is this just a concept or can it become the real site?</strong>
+          <strong>Do you use subcontractors?</strong>
           <span class="faq-icon">+</span>
         </div>
-        <div class="faq-a">It is already structured like a live site. We can swap in real branding, photos, reviews, a real domain and live form delivery without changing the whole layout.</div>
+        <div class="faq-a">Our core crew handles the majority of the work directly. When a specialist trade is needed, we bring in people we've worked with for years — not random subs we met last week who won't be accountable when we're gone.</div>
       </article>
 
       <article class="faq-item reveal">
         <div class="faq-q" onclick="toggleFAQ(this)">
-          <strong>Does this help with SEO right away?</strong>
+          <strong>How long does a kitchen remodel take?</strong>
           <span class="faq-icon">+</span>
         </div>
-        <div class="faq-a">Yes. The page already includes keyword-rich headings, business schema, localized metadata, service content and FAQ markup. The next level would be city pages and real project content.</div>
+        <div class="faq-a">Most kitchen jobs run 2–4 weeks depending on scope. We give you a realistic timeline before we start and let you know if anything changes — you don't have to chase us for updates.</div>
       </article>
 
       <article class="faq-item reveal">
         <div class="faq-q" onclick="toggleFAQ(this)">
-          <strong>Can the estimate forms send real emails later?</strong>
+          <strong>What areas do you serve?</strong>
           <span class="faq-icon">+</span>
         </div>
-        <div class="faq-a">Yes. The forms are currently demo interactions, but they can be connected to an inbox, CRM, booking pipeline or automation tool whenever you want.</div>
+        <div class="faq-a">Dayton, Kettering, Beavercreek, Centerville, Fairborn, Xenia, Miamisburg, Springboro and surrounding communities. If you're in the 937, give us a call.</div>
       </article>
 
       <article class="faq-item reveal">
         <div class="faq-q" onclick="toggleFAQ(this)">
-          <strong>Can this be customized further?</strong>
+          <strong>How do I get a quote?</strong>
           <span class="faq-icon">+</span>
         </div>
-        <div class="faq-a">Absolutely. The next step would be custom logo integration, real before-and-after galleries, stronger local landing pages, testimonials and live form handling built around your exact service mix.</div>
+        <div class="faq-a">Call 937-765-8827, send an email, or fill out the form below. We respond same day — not three days later with a form letter asking you to schedule a consultation call just to hear a number.</div>
       </article>
     </div>
   </div>
@@ -2173,8 +2152,8 @@ body,
       <div>
         <div class="section-head" style="text-align:left;margin-bottom:0;">
           <span class="eyebrow">Contact</span>
-          <h2 class="section-title">Ready to turn this into <span class="accent">a live site?</span></h2>
-          <p class="section-sub" style="margin-left:0;">The contact section keeps the company easy to reach and gives you a clean path to live lead generation.</p>
+          <h2 class="section-title">Let's talk about <span class="accent">your project.</span></h2>
+          <p class="section-sub" style="margin-left:0;">No pitch. No pressure. Just a straight conversation about what you need and what it costs.</p>
         </div>
 
         <div class="contact-stack reveal">
@@ -2203,8 +2182,8 @@ body,
               <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l4-4 4 4v14"/><path d="M13 21V11l3-3 3 3v10"/></svg>
             </div>
             <div>
-              <strong>Project Focus</strong>
-              <span>Remodeling, renovations, kitchens, bathrooms, flooring, drywall, paint, trim and broader property improvement scopes.</span>
+              <strong>What We Handle</strong>
+              <span>Kitchens, bathrooms, flooring, drywall, paint, trim and full renovation scopes. If it's inside or outside the house, ask us.</span>
             </div>
           </div>
 
@@ -2213,8 +2192,8 @@ body,
               <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
             </div>
             <div>
-              <strong>Current SEO Target</strong>
-              <span>Dayton and nearby Southwest Ohio search intent based on the current phone area code.</span>
+              <strong>Service Area</strong>
+              <span>Dayton and the greater southwest Ohio area. Kettering, Beavercreek, Centerville, Fairborn, and beyond.</span>
             </div>
           </div>
         </div>
@@ -2222,8 +2201,8 @@ body,
 
       <div class="contact-card reveal">
         <div class="contact-card-head">
-          <h3>Book The Full Estimate</h3>
-          <p>Long-form intake for serious leads and cleaner project qualification.</p>
+          <h3>Get a Free Estimate</h3>
+          <p>Give us the details and we'll get back to you same day with a real answer.</p>
         </div>
         <div class="contact-card-body">
           <form onsubmit="handleForm(event,this,'contactSuccess')">
@@ -2279,9 +2258,9 @@ body,
               <textarea placeholder="Describe the job, the rooms involved, the finish level you want, and anything that would help qualify the estimate."></textarea>
             </div>
             <button type="submit" class="btn btn-primary btn-full">Book Estimate -&gt;</button>
-            <div class="success-msg" id="contactSuccess">Estimate request captured. Next step is easy.</div>
+            <div class="success-msg" id="contactSuccess">Sent. We'll reach out same day with a real answer.</div>
           </form>
-          <p class="form-note">Front-end demo form. Can be wired to live delivery on the next pass.</p>
+          <p class="form-note">We respond same day. No spam, no sales calls from third parties.</p>
         </div>
       </div>
     </div>
@@ -2292,8 +2271,8 @@ body,
   <div class="container">
     <div class="footer-cta-inner">
       <div class="footer-cta-copy">
-        <h3>Ready for a cleaner launch?</h3>
-        <p>T&amp;L Construction &amp; Renovation Group LLC now has a more grounded demo structure that can grow into the real site.</p>
+        <h3>Ready to get started?</h3>
+        <p>Call us, text us, or drop your info below. We respond fast and give straight answers — no runaround.</p>
       </div>
       <div class="footer-cta-actions">
         <a href="tel:+19377658827" class="btn btn-primary">Call 937-765-8827</a>
@@ -2312,10 +2291,10 @@ body,
             <div class="brand-mark"><span>T&amp;L</span></div>
             <div class="brand-copy">
               <div class="brand-name">T&amp;L Construction &amp; Renovation Group LLC</div>
-              <div class="brand-sub">Website Demo Build</div>
+              <div class="brand-sub">Remodeling &amp; Renovation · Dayton, OH</div>
             </div>
           </a>
-          <p>A contractor demo built to make T&amp;L feel organized, trustworthy and easy to contact before the real photos and final branding are in place.</p>
+          <p>T&amp;L Construction &amp; Renovation Group LLC does remodeling and renovation work the right way in the Dayton area. Kitchens, bathrooms, flooring, drywall, full renovations — done right the first time.</p>
         </div>
 
         <div>
@@ -2354,7 +2333,7 @@ body,
   <div class="container">
     <div class="footer-bottom">
       <span>&copy; 2026 T&amp;L Construction &amp; Renovation Group LLC - Demo Site</span>
-      <span>Built as a high-conversion concept with local SEO structure</span>
+      <span>Dayton's remodeling crew — no shortcuts, no excuses</span>
     </div>
   </div>
 </footer>
